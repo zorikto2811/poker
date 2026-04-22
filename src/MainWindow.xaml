@@ -1,0 +1,156 @@
+<Window x:Class="PokerLogViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Poker Log Viewer"
+        Height="650"
+        Width="1100"
+        MinHeight="500"
+        MinWidth="900">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="12" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBox Grid.Column="0"
+                     Height="30"
+                     VerticalContentAlignment="Center"
+                     Text="{Binding SelectedFolder, UpdateSourceTrigger=PropertyChanged}" />
+
+            <Button Grid.Column="2"
+                    Width="110"
+                    Height="30"
+                    Content="Обзор..."
+                    Command="{Binding BrowseFolderCommand}" />
+
+            <Button Grid.Column="4"
+                    Width="180"
+                    Height="30"
+                    Content="Начать сканирование"
+                    Command="{Binding StartScanCommand}" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,10,0,0"
+                Padding="8"
+                CornerRadius="4"
+                Background="#FFF4F4F4">
+            <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" />
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Столы (TableName)" Margin="0,0,8,0">
+                <Grid>
+                    <ListBox ItemsSource="{Binding TableNames}"
+                             SelectedItem="{Binding SelectedTableName, Mode=TwoWay}" />
+
+                    <TextBlock Text="Нет данных для отображения"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="Gray"
+                               IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding TableNames.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1" Header="Раздачи (HandID)" Margin="0,0,8,0">
+                <Grid>
+                    <ListBox ItemsSource="{Binding HandIds}"
+                             SelectedItem="{Binding SelectedHandId, Mode=TwoWay}" />
+
+                    <TextBlock Text="Выберите стол слева"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="Gray"
+                               IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HandIds.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Header="Детали раздачи">
+                <Grid Margin="8">
+                    <StackPanel>
+                        <TextBlock FontWeight="SemiBold" Text="WinAmount" />
+                        <TextBlock Margin="0,2,0,10"
+                                   Text="{Binding SelectedHand.WinAmount, TargetNullValue=—}" />
+
+                        <TextBlock FontWeight="SemiBold" Text="Players" />
+                        <ItemsControl ItemsSource="{Binding Players}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Margin="0,10,0,0" FontWeight="SemiBold" Text="Winners" />
+                        <ItemsControl ItemsSource="{Binding Winners}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <TextBlock Text="Выберите HandID для просмотра деталей"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="Gray"
+                               IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedHand}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </Grid>
+</Window>
